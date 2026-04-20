@@ -94,6 +94,8 @@ Notes/
 Every `.md` starts with:
 
 ```
+# <title>
+
 Note created on: 2022-10-13 11:56:13
 Last modified on: 2024-02-18 00:43:14
 
@@ -105,10 +107,10 @@ Last modified on: 2024-02-18 00:43:14
 Each mind-map note becomes one `.md` file with both a Mermaid diagram (for visual rendering) and a nested Markdown list (so the text is always readable even if Mermaid fails on special characters):
 
 ````markdown
+# Project Plan
+
 Note created on: 2024-01-15 09:00:00
 Last modified on: 2024-03-02 18:45:12
-
-## Project Plan
 
 *Mind map · 9 nodes*
 

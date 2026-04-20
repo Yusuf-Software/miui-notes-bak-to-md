@@ -120,7 +120,8 @@ SOUND_RE      = re.compile(r'<sound\s+fileid="(?P<fid>[^"]+)"[^>]*/>', re.IGNORE
 def _header(note: dict) -> str:
     c = datetime.datetime.fromtimestamp(note["created"]  // 1000)
     m = datetime.datetime.fromtimestamp(note["modified"] // 1000)
-    return f"Note created on: {c}\nLast modified on: {m}\n\n"
+    title = note["title"].replace("\n", " ").strip() or "Untitled"
+    return f"# {title}\n\nNote created on: {c}\nLast modified on: {m}\n\n"
 
 def render_text_note(note: dict, keep_html: bool) -> str:
     """Convert a type=common note body to Markdown, fixing inline images and
@@ -198,7 +199,6 @@ def render_mindmap(note: dict) -> str | None:
     n = _count_nodes(tree)
     return (
         f"{_header(note)}"
-        f"## {note['title']}\n\n"
         f"*Mind map · {n} nodes*\n\n"
         f"{_render_mermaid(tree)}\n\n"
         f"### Outline\n\n"
