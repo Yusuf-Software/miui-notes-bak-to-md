@@ -77,7 +77,7 @@ def parse_bak(bak_path: pathlib.Path) -> tuple[pathlib.Path, list[dict]]:
         pos = exp.expect_byte(raw, pos, exp.MARKER_NOTE_UNKNOWN_3); pos = exp.skip_length_prefixed_data(raw, pos)
         pos = exp.expect_byte(raw, pos, exp.MARKER_NOTE_BACKGROUND_ID); _, pos = exp.varint_decode(raw, pos)
         pos = exp.expect_byte(raw, pos, exp.MARKER_NOTE_TITLE); tr, pos = exp.read_length_prefixed_data(raw, pos)
-        title = tr.decode("utf-8", errors="replace") if tr else nid
+        title = tr.decode("utf-8", errors="replace") if tr else f"Note {nid}"
         pos = exp.expect_byte(raw, pos, exp.MARKER_NOTE_TYPE); nt, pos = exp.read_utf8_field(raw, pos)
         pos = exp.expect_bytes(raw, pos, exp.MARKER_NOTE_MINDMAP_CODE_1); mm1, pos = exp.read_length_prefixed_data(raw, pos)
         pos = exp.expect_bytes(raw, pos, exp.MARKER_NOTE_MINDMAP_CODE_2); _,   pos = exp.read_length_prefixed_data(raw, pos)
